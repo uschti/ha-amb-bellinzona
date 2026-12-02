@@ -10,6 +10,8 @@ Only the AMB "Tariffa Dinamica" product is supported. From 2027 AMB's standard t
 
 ## Installation
 
+Home Assistant 2026.3 or later is required. The Marketplace is built into Home Assistant from 2026.11; on older versions install through HACS.
+
 ### Marketplace (Home Assistant 2026.11 or later)
 
 1. Select the "Open in the Marketplace" button above, or go to Settings → Marketplace and search for "AMB Bellinzona".
@@ -22,8 +24,6 @@ If the integration is not listed yet, add this repository from the button above 
 1. In HACS open the three-dot menu, then "Custom repositories".
 2. Add `https://github.com/uschti/ha-amb-bellinzona` with category "Integration".
 3. Search for "AMB Bellinzona", download it and restart Home Assistant.
-
-Home Assistant 2026.3 or later is required.
 
 ### Manual
 

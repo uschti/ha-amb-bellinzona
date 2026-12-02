@@ -70,9 +70,9 @@ async def test_periods_attribute_for_charts(
     await setup_integration(hass, mock_config_entry)
 
     periods = hass.states.get("sensor.amb_bellinzona_tariff").attributes["periods"]
-    # The night period started yesterday; it is kept because it reaches into today.
-    assert periods[0]["end"] == "2026-11-14T07:00:00+01:00"
-    assert periods[1:] == [
+    assert periods == [
+        # The night period started yesterday; it is kept because it reaches into today.
+        {"start": "2026-11-13T23:00:00+01:00", "end": "2026-11-14T07:00:00+01:00", "tariff": "low"},
         {"start": "2026-11-14T07:00:00+01:00", "end": "2026-11-14T16:30:00+01:00", "tariff": "high"},
         {"start": "2026-11-14T16:30:00+01:00", "end": "2026-11-14T20:00:00+01:00", "tariff": "low"},
         {"start": "2026-11-14T20:00:00+01:00", "end": "2026-11-14T23:00:00+01:00", "tariff": "high"},
