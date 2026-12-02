@@ -3,12 +3,12 @@
   "name": "AMB Bellinzona",
   "codeowners": ["@uschti"],
   "config_flow": true,
-  "documentation": "https://github.com/uschti/Hassio-AMB-Dynamic-Energy-Addons",
+  "documentation": "https://github.com/uschti/ha-amb-bellinzona",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/uschti/Hassio-AMB-Dynamic-Energy-Addons/issues",
+  "issue_tracker": "https://github.com/uschti/ha-amb-bellinzona/issues",
   "loggers": ["amb_bellinzona"],
   "requirements": ["amb-bellinzona==0.1.0"],
   "single_config_entry": true,
-  "version": "3.2.0"
+  "version": "3.3.0"
 }

@@ -21,6 +21,9 @@ class AMBBellinzonaEntity(CoordinatorEntity[AMBBellinzonaCoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry_id)},
             manufacturer="AMB",
+            model="Tariffa Dinamica",
+            # The repository README credits the author; HA has no author field for devices.
+            configuration_url="https://github.com/uschti/ha-amb-bellinzona",
             name="AMB Bellinzona",
             entry_type=DeviceEntryType.SERVICE,
         )

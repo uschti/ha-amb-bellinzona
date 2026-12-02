@@ -4,7 +4,9 @@ rules:
     status: exempt
     comment: The integration registers no actions.
   appropriate-polling: done
-  brands: todo
+  brands:
+    status: done
+    comment: Local brand/ folder (served by Home Assistant 2026.3+); a core port would use home-assistant/brands instead.
   common-modules: done
   config-flow-test-coverage: done
   config-flow: done
