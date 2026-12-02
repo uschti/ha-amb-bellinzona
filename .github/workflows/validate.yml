@@ -3,6 +3,8 @@ name: Validate
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "0 3 * * *"
 
 jobs:
   hassfest:
@@ -17,8 +19,6 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Remove once the logo is in home-assistant/brands.
-          ignore: brands
 
   tests:
     runs-on: ubuntu-latest

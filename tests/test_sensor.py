@@ -48,5 +48,35 @@ async def test_device(hass: HomeAssistant, mock_client: MagicMock, mock_config_e
     await setup_integration(hass, mock_config_entry)
     device = dr.async_get(hass).async_get_device_by_identifier((DOMAIN, mock_config_entry.entry_id), mock_config_entry.entry_id)
     assert device.manufacturer == "AMB"
+    assert device.model == "Tariffa Dinamica"
+    # The "Visit" link leads to the README, which credits the author.
+    assert device.configuration_url == "https://github.com/uschti/ha-amb-bellinzona"
     assert device.name == "AMB Bellinzona"
     assert device.entry_type is dr.DeviceEntryType.SERVICE
+
+
+async def test_periods_attribute_for_charts(
+    hass: HomeAssistant,
+    mock_client: MagicMock,
+    mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
+    schedule: TariffSchedule,
+) -> None:
+    """The tariff sensor lists today's and tomorrow's periods (AMB app, 2026-11-14), for dashboard charts."""
+    mock_client.async_get_schedule.return_value = TariffSchedule(
+        schedule.slots + make_schedule(schedule.end, schedule.end + timedelta(days=1)).slots
+    )
+    freezer.move_to(NOW)  # 10:00 Swiss
+    await setup_integration(hass, mock_config_entry)
+
+    periods = hass.states.get("sensor.amb_bellinzona_tariff").attributes["periods"]
+    # The night period started yesterday; it is kept because it reaches into today.
+    assert periods[0]["end"] == "2026-11-14T07:00:00+01:00"
+    assert periods[1:] == [
+        {"start": "2026-11-14T07:00:00+01:00", "end": "2026-11-14T16:30:00+01:00", "tariff": "high"},
+        {"start": "2026-11-14T16:30:00+01:00", "end": "2026-11-14T20:00:00+01:00", "tariff": "low"},
+        {"start": "2026-11-14T20:00:00+01:00", "end": "2026-11-14T23:00:00+01:00", "tariff": "high"},
+        # Tomorrow (all low in this test) merges with tonight's low period.
+        {"start": "2026-11-14T23:00:00+01:00", "end": "2026-11-16T00:00:00+01:00", "tariff": "low"},
+    ]
+    assert "periods" not in hass.states.get("sensor.amb_bellinzona_next_tariff_change").attributes
