@@ -2,5 +2,6 @@ pytest-homeassistant-custom-component==0.13.375
 pytest-cov
 amb-bellinzona==0.1.0
 # HA pins this only in its package_constraints.txt, which pip ignores; 10.x drops
-# habluetooth.util.recover_adapter, patched by the test plugin. Keep in step with HA.
+# habluetooth.util.recover_adapter, patched by the test plugin. Re-check against HA's
+# package_constraints.txt when bumping pytest-homeassistant-custom-component.
 habluetooth==7.1.2
